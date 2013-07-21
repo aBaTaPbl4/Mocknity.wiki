@@ -46,9 +46,7 @@ mocknity.RegisterStrictMock<IFirstObject>();
 mocknity.RegisterPartialMock<IObjectWithDependencies, ObjectWithDependencies>();
 mocknity.RegisterDynamicMock<ISecondObject>() or mocknity.RegisterDynamicMock<ObjectWithDependencies>();
 mocknity.RegisterStub<IFirstObject>();
-
-
-
+***
 
 **4) Register Mock Types (Every Resolve call returns new mock instance) (Not Implemented yet)**
 
