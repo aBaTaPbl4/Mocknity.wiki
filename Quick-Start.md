@@ -31,22 +31,34 @@ Result - object will be configured with mocks
         _mocknity = new MocknityContainerExtension(_mocks, mockUnregisteredInterfaces);
         _ioc.AddExtension(_mocknity);        
     }
+***
+
 
 **3)Register Mocks Instances (like Unity.RegisterInstance):**
 mocknity.RegisterStrictMock<IFirstObject>();
 mocknity.RegisterPartialMock<IObjectWithDependencies, ObjectWithDependencies>();
 mocknity.RegisterDynamicMock<ISecondObject>() or mocknity.RegisterDynamicMock<ObjectWithDependencies>();
 mocknity.RegisterStub<IFirstObject>();
+***
+
 
 **4) Register Mock Types (Every Resolve call returns new mock instance) (Not Implemented yet)**
 mocknity.RegisterStrictMockType<IFirstObject>();
+***
+
 
 **5) Register named instances or types link in unity (not implemented yet)**
 
 **6) MockUnregisteredInterfaces option**
 If this option is setted to true, mocknity will create the mock by default even if Interface was not registered neither in mocknity and unity.
 By default dynamic mock will be created, but you can change that behaviour by calling
-public void SetDefaultStrategy<T>()
+public void SetDefaultStrategy<T>(). But remember - when calling SetDefaultStrategy, all registration info will be removed. So call this method before starting configuring.
+***
+
 
 Example:
 _mocknity.SetDefaultStrategy<StubRhinoMocksBuilderStrategy>()
+_mocknity.SetDefaultStrategy<StrictRhinoMocksBuilderStrategy>()
+_mocknity.SetDefaultStrategy<DynamicRhinoMocksBuilderStrategy>()
+
+***
