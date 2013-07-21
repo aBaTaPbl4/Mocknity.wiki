@@ -47,6 +47,8 @@ mocknity.RegisterStrictMock<IFirstObject>();
 mocknity.RegisterPartialMock<IObjectWithDependencies, ObjectWithDependencies>();
 mocknity.RegisterDynamicMock<ISecondObject>() or mocknity.RegisterDynamicMock<ObjectWithDependencies>();
 mocknity.RegisterStub<IFirstObject>();
+***
+
 
 
 ***
