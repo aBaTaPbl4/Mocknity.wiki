@@ -14,10 +14,9 @@ Result - object will be configured with mocks
 
 2) Configuring
 
-
-
-  public class MocknityTests
-  {
+[TestClass]
+public class MocknityTests
+{
     IUnityContainer _ioc;
     MocknityContainerExtension _mocknity;
     MockRepository _mocks;
@@ -33,6 +32,7 @@ Result - object will be configured with mocks
         _mocknity = new MocknityContainerExtension(_mocks, mockUnregisteredInterfaces);
         _ioc.AddExtension(_mocknity);        
     }
+}
 
 3)Register Mocks Instances (like Unity.RegisterInstance):
 
