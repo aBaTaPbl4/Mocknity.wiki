@@ -15,7 +15,8 @@ Mocknity - is Unity extension, for integration whith rhino mocks. Mocknity have 
 
 Result - object will be configured with mocks
 
-2) Configuring:
+2) Configuring
+
 {
   [TestClass]
   public class MocknityTests
