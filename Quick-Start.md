@@ -7,6 +7,8 @@ Mocknity - is Unity extension, for integration whith rhino mocks. Mocknity have 
         _mocknity.RegisterDynamicMock<IFirstObject>();
         _mocknity.RegisterDynamicMock<ISecondObject>();
         var obj = _ioc.Resolve<ObjectWithDependencies>();
+***
+
 Result - object will be configured with mocks
 
 **2) Configuring:**
