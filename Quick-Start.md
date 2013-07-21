@@ -35,19 +35,23 @@ public class MocknityTests
 
 **3)Register Mocks Instances (like Unity.RegisterInstance):**
 ```c#
-mocknity.RegisterStrictMock<IFirstObject>();
-mocknity.RegisterPartialMock<IObjectWithDependencies, ObjectWithDependencies>();
-mocknity.RegisterDynamicMock<ISecondObject>() or mocknity.RegisterDynamicMock<ObjectWithDependencies>();
-mocknity.RegisterStub<IFirstObject>();
+_mocknity.RegisterStrictMock<IFirstObject>();
+_mocknity.RegisterPartialMock<IObjectWithDependencies, ObjectWithDependencies>();
+_mocknity.RegisterDynamicMock<ISecondObject>()
+_mocknity.RegisterDynamicMock<ObjectWithDependencies>();
+_mocknity.RegisterStub<IFirstObject>();
 ```
 
 **4) Register Mock Types (Every Resolve call returns new mock instance) (Not Implemented yet)**
 ```c#
-mocknity.RegisterStrictMockType<IFirstObject>();
+_mocknity.RegisterStrictMockType<IFirstObject>();
 ```
 
-
 **5) Register named instances or types link in unity (not implemented yet)**
+```c#
+_mocknity.RegisterPartialMock<IObjectWithDependencies, ObjectWithDependencies>("objectNumber1");
+_mocknity.RegisterPartialMock<IObjectWithDependencies, ObjectWithDependencies>("objectNumber2");
+```
 
 **6) MockUnregisteredInterfaces option**
 If this option is setted to true, mocknity will create the mock by default even if Interface was not registered neither in mocknity and unity.
@@ -55,7 +59,6 @@ By default dynamic mock will be created, but you can change that behaviour by ca
 ```c#
 public void SetDefaultStrategy<T>()
 ```
-
 
 But remember - when calling SetDefaultStrategy, all registration info will be removed. So call this method before starting configuring.
 Example:
