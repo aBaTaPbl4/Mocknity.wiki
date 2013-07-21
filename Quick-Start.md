@@ -1,4 +1,4 @@
-Sorry for my english. It is very very very bad. So i'll be write only usage code, without long intro. One exception is my thanks to karolsojko, because this project is enhancement of project begun by him. So if you want to see the daddy of this version of Mocknity goto:
+Sorry for my english. It is very very very bad. So i'll be write only usage code, without long intro. One exception is my thanks to karolsojko, because this project is enhancement of project begun by him. So if you want to see the daddy goto:
 http://blog.karolsojko.com/index.php/2011/05/mocknity-auto-mocking-container-for-unity/#comment-1226
 
 Mocknity - is Unity extension, for integration whith rhino mocks. Mocknity have unity like syntaxis.
