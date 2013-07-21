@@ -15,7 +15,7 @@ Result - object will be configured with mocks
 2) Configuring
 
 
-  [TestClass]
+
   public class MocknityTests
   {
     IUnityContainer _ioc;
