@@ -3,16 +3,15 @@ http://blog.karolsojko.com/index.php/2011/05/mocknity-auto-mocking-container-for
 
 Mocknity - is Unity extension, for integration whith rhino mocks. Mocknity have unity like syntaxis.
 
-1) Usage:
-
-
+**1) Usage:**
+```c#
         _mocknity.RegisterDynamicMock<IFirstObject>();
         _mocknity.RegisterDynamicMock<ISecondObject>();
         var obj = _ioc.Resolve<ObjectWithDependencies>();
-
+```
 Result - object will be configured with mocks
 
-2) Configuring
+**2) Configuring**
 ```c#
 [TestClass]
 public class MocknityTests
@@ -34,38 +33,34 @@ public class MocknityTests
     }
 ```
 
-3)Register Mocks Instances (like Unity.RegisterInstance):
-
+**3)Register Mocks Instances (like Unity.RegisterInstance):**
+```c#
 mocknity.RegisterStrictMock<IFirstObject>();
 mocknity.RegisterPartialMock<IObjectWithDependencies, ObjectWithDependencies>();
 mocknity.RegisterDynamicMock<ISecondObject>() or mocknity.RegisterDynamicMock<ObjectWithDependencies>();
 mocknity.RegisterStub<IFirstObject>();
-***
+```
 
-4) Register Mock Types (Every Resolve call returns new mock instance) (Not Implemented yet)
-
+**4) Register Mock Types (Every Resolve call returns new mock instance) (Not Implemented yet)**
+```c#
 mocknity.RegisterStrictMockType<IFirstObject>();
-***
+```
 
 
-5) Register named instances or types link in unity (not implemented yet)
+**5) Register named instances or types link in unity (not implemented yet)**
 
-6) MockUnregisteredInterfaces option
+**6) MockUnregisteredInterfaces option**
 If this option is setted to true, mocknity will create the mock by default even if Interface was not registered neither in mocknity and unity.
 By default dynamic mock will be created, but you can change that behaviour by calling
-
+```c#
 public void SetDefaultStrategy<T>()
-***
+```
 
 
 But remember - when calling SetDefaultStrategy, all registration info will be removed. So call this method before starting configuring.
-***
-
-
 Example:
-
+```c#
 _mocknity.SetDefaultStrategy<StubRhinoMocksBuilderStrategy>()
 _mocknity.SetDefaultStrategy<StrictRhinoMocksBuilderStrategy>()
 _mocknity.SetDefaultStrategy<DynamicRhinoMocksBuilderStrategy>()
-
-***
+```
