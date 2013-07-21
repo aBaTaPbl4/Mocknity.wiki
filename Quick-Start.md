@@ -4,33 +4,25 @@ http://blog.karolsojko.com/index.php/2011/05/mocknity-auto-mocking-container-for
 Mocknity - is Unity extension, for integration whith rhino mocks. Mocknity have unity like syntaxis.
 
 1) Usage:
-
-
         _mocknity.RegisterDynamicMock<IFirstObject>();
         _mocknity.RegisterDynamicMock<ISecondObject>();
         var obj = _ioc.Resolve<ObjectWithDependencies>();
-***
-
-
 
 Result - object will be configured with mocks
 
 2) Configuring
 
-{
   [TestClass]
   public class MocknityTests
   {
     IUnityContainer _ioc;
     MocknityContainerExtension _mocknity;
     MockRepository _mocks;
-
     [TestInitialize()]
     public void TestInitialize()
     {
         InitPrivateMembers(true);
     }
-
     private void InitPrivateMembers(bool mockUnregisteredInterfaces)
     {
         _ioc = new UnityContainer();
@@ -38,8 +30,6 @@ Result - object will be configured with mocks
         _mocknity = new MocknityContainerExtension(_mocks, mockUnregisteredInterfaces);
         _ioc.AddExtension(_mocknity);        
     }
-}
-
 
 3)Register Mocks Instances (like Unity.RegisterInstance):
 
