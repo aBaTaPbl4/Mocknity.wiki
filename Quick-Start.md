@@ -16,7 +16,7 @@ Mocknity - is Unity extension, for integration whith rhino mocks. Mocknity have 
 Result - object will be configured with mocks
 
 2) Configuring:
-
+{
   [TestClass]
   public class MocknityTests
   {
@@ -37,7 +37,8 @@ Result - object will be configured with mocks
         _mocknity = new MocknityContainerExtension(_mocks, mockUnregisteredInterfaces);
         _ioc.AddExtension(_mocknity);        
     }
-***
+}
+
 
 3)Register Mocks Instances (like Unity.RegisterInstance):
 
