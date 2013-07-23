@@ -79,7 +79,7 @@ public void AfterType_WasResolved_FROMUnity_MocksRegistration_DoesNotWork()
 	_ioc.RegisterType<EmptyType>();
 	var objImpl = _ioc.Resolve<EmptyType>();
 	_mocknity.RegisterPartialMock<FirstObjectImpl>();
-	var obj = _ioc.Resolve<FirstObjectImpl>();
-	obj.Stub(x => x.IntroduceYourself()).Return("t");
+        var obj = _ioc.Resolve<FirstObjectImpl>(); //ioc returns real type!!!
+	obj.Stub(x => x.IntroduceYourself()).Return("t");//exception occured
 }
 ```
