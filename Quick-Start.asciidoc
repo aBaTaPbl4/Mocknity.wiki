@@ -43,6 +43,7 @@ _mocknity.RegisterStub<IFirstObject>();
 ```
 
 **4) Register Mock Types: **
+
 Every call of "Resolve" method returns new mock instance.
 ```c#
 _mocknity.RegisterPartialMockType<IObjectWithDependencies, ObjectWithDependencies>();
