@@ -67,3 +67,17 @@ _mocknity.SetDefaultStrategy<StubRhinoMocksBuilderStrategy>()
 _mocknity.SetDefaultStrategy<StrictRhinoMocksBuilderStrategy>()
 _mocknity.SetDefaultStrategy<DynamicRhinoMocksBuilderStrategy>()
 ```
+
+NOTES:
+Unity specific, is that after ioc.Resolve<...>() called, extensions don't receive new registration infos. So be careful. Look at this test:
+```c#
+[TestMethod, ExpectedException(typeof(InvalidOperationException))]
+public void AfterType_WasResolved_FROMUnity_MocksRegistration_DoesNotWork()
+{
+	_ioc.RegisterType<EmptyType>();
+	var objImpl = _ioc.Resolve<EmptyType>();
+	_mocknity.RegisterPartialMock<FirstObjectImpl>();
+	var obj = _ioc.Resolve<FirstObjectImpl>();
+	obj.Stub(x => x.IntroduceYourself()).Return("t");
+}
+```
