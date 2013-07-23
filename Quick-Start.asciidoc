@@ -70,7 +70,8 @@ _mocknity.SetDefaultStrategy<DynamicRhinoMocksBuilderStrategy>()
 
 ***NOTES:***
 
-***Unity specific, is that after ioc.Resolve<...>() called, extensions don't receive new registration infos. So be careful. Look at this test:***
+***Unity specific, is that after 
+```ioc.Resolve<...>()``` called, extensions don't receive new registration infos. So be careful. Look at this test:***
 ```c#
 [TestMethod, ExpectedException(typeof(InvalidOperationException))]
 public void AfterType_WasResolved_FROMUnity_MocksRegistration_DoesNotWork()
