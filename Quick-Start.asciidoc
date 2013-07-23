@@ -51,7 +51,17 @@ _mocknity.RegisterStrictMockType<IFirstObject>();
 _mocknity.RegisterStubType<IFirstObject>();
 _mocknity.RegisterDynamicMockType<ISecondObject>()
 ```
-
+Test:
+```c#
+[TestMethod]
+public void RegisterDynamicMockType_ImplVSImpl__Test()
+{
+	_mocknity.RegisterDynamicMockType<ObjectWithDependencies>();
+	var obj1 = _ioc.Resolve<ObjectWithDependencies>();
+	var obj2 = _ioc.Resolve<ObjectWithDependencies>();
+	Assert.AreNotEqual(obj1, obj2);
+}
+```
 **5) Register named instances or types link in unity (not implemented yet)**
 ```c#
 _mocknity.RegisterPartialMock<IObjectWithDependencies, ObjectWithDependencies>("objectNumber1");
