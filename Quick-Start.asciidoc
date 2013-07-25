@@ -62,12 +62,23 @@ public void RegisterDynamicMockType_ImplVSImpl__Test()
 	Assert.AreNotEqual(obj1, obj2);
 }
 ```
-**5) Register named instances or types link in unity (not implemented yet)**
+**5) Register named instances or types like in unity**
 ```c#
 _mocknity.RegisterPartialMock<IObjectWithDependencies, ObjectWithDependencies>("objectNumber1");
 _mocknity.RegisterPartialMock<IObjectWithDependencies, ObjectWithDependencies>("objectNumber2");
 ```
-
+Test:
+```c#
+[TestMethod]
+public void RegisterStrictNamedMock_NamedAndDefaultInstances__AreDifferent()
+{
+	_mocknity.RegisterStrictMock<ObjectWithDependencies>();
+	_mocknity.RegisterStrictMock<ObjectWithDependencies>("test");
+	var obj1 = _ioc.Resolve<ObjectWithDependencies>("test");
+	var obj2 = _ioc.Resolve<ObjectWithDependencies>();
+	Assert.AreNotEqual(obj1, obj2);
+}
+```
 **6) MockUnregisteredInterfaces option**
 If this option is setted to true, mocknity will create the mock by default even if Interface was not registered neither in mocknity and unity.
 By default dynamic mock will be created, but you can change that behaviour by calling
