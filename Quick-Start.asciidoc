@@ -34,6 +34,7 @@ public class MocknityTests
 ```
 
 **3)Register Mocks Instances (like Unity.RegisterInstance):**
+Only one instance will be created, when first time calling _ioc.Resolve<MockType>.
 ```c#
 _mocknity.RegisterStrictMock<IFirstObject>();
 _mocknity.RegisterPartialMock<IObjectWithDependencies, ObjectWithDependencies>();
