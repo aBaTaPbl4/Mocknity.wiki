@@ -41,7 +41,7 @@ _mocknity.RegisterDynamicMock<ISecondObject>()
 _mocknity.RegisterDynamicMock<ObjectWithDependencies>();
 _mocknity.RegisterStub<IFirstObject>();
 ```
-Only one instance will be created, when first time calling _ioc.Resolve<MockType>.
+Only one instance will be created, when first time calling _ioc.Resolve<MockedType>().
 
 **4) Register Mock Types: **
 
