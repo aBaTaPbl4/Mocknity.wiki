@@ -33,7 +33,7 @@ public class MocknityTests
     }
 ```
 
-**3)Register Mocks Instances (like Unity.RegisterInstance):**
+**3)Register Mocks (like Unity.RegisterInstance):**
 ```c#
 _mocknity.RegisterStrictMock<IFirstObject>();
 _mocknity.RegisterPartialMock<IObjectWithDependencies, ObjectWithDependencies>();
@@ -42,6 +42,7 @@ _mocknity.RegisterDynamicMock<ObjectWithDependencies>();
 _mocknity.RegisterStub<IFirstObject>();
 ```
 Only one instance will be created, when first time calling _ioc.Resolve<MockedType>().
+Second calling Resolve, will return same mock.
 
 **4) Register Mock Types: **
 
