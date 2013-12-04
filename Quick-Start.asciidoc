@@ -2,6 +2,7 @@ Sorry for my english. It is very very very bad. So i'll be write only usage code
 http://blog.karolsojko.com/index.php/2011/05/mocknity-auto-mocking-container-for-unity/#comment-1226
 
 Mocknity - is Unity extension, for integration whith rhino mocks. Mocknity have unity like syntaxis.
+Supporting other mock frameworks, - in plans.
 
 **1) Usage:**
 ```c#
