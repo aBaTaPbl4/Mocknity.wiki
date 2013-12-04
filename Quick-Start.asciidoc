@@ -82,6 +82,7 @@ public void RegisterStrictNamedMock_NamedAndDefaultInstances__AreDifferent()
 }
 ```
 **6) MockUnregisteredInterfaces option**
+
 If this option is setted to true, mocknity will create the mock by default even if Interface was not registered neither in mocknity and unity.
 By default dynamic mock will be created, but you can change that behaviour by calling
 ```c#
@@ -97,6 +98,7 @@ _mocknity.SetDefaultStrategy<DynamicRhinoMocksBuilderStrategy>()
 ```
 
 **7) Dependency properties for partial mocks**
+
 During resolve, partial mock dependency properties will be configure from unity container.
 See the example:
 ```c#
@@ -131,6 +133,76 @@ public void NamedDependencyProperties_ShouldBeInitialized_ByMockResolve()
 	Assert.IsInstanceOfType(mock.ObjNamed, typeof(FirstObjectImpl3));
 }
 ```
+8) It is possible to override constructor parameters, during partial mock resolving
+
+Also, there is no need to determine all parameters, even if there is some paramaters of similar type.
+Most important thing during paramters overriding is the order.
+See example:
+public class  MyClass 
+{
+public IFirstObject FirstObj;
+public Guid Id1;
+public Guid Id2;
+public ISecondObject SecondObj;
+
+public MyClass(IFirstObject firstObj, Guid id1, ISecondObject secondObj, Guid id2)
+{
+	FirstObj = firstObj;
+	Id1 = id1;
+	SecondObj = secondObj;
+	Id2 = id2;
+}
+}
+
+
+[TestMethod]
+public void Constructor_Parameters_OverridingTest()
+{
+	_ioc.RegisterType<IFirstObject, FirstObjectImpl>();
+	_mocknity.RegisterDynamicMock<ISecondObject>();
+	var id = Guid.NewGuid();
+	_mocknity.RegisterPartialMock<MyClass>(new InjectionParameter<Guid>(id));
+
+	var mock = _ioc.Resolve<MyClass>();
+	Assert.AreEqual(id, mock.Id1);
+	Assert.AreEqual(id, mock.Id2);
+	Assert.IsNotNull(mock.FirstObj);
+	Assert.IsNotNull(mock.SecondObj);
+}
+
+[TestMethod]
+public void Constructor_Overriding_SimilarType_Params_Test()
+{
+	_ioc.RegisterType<IFirstObject, FirstObjectImpl>();
+	_mocknity.RegisterDynamicMock<ISecondObject>();
+	var id1 = Guid.NewGuid();
+	var id2 = Guid.NewGuid();
+	_mocknity.RegisterPartialMock<MyClass>(new InjectionParameter<Guid>(id1), new InjectionParameter<Guid>(id2));
+
+	var mock = _ioc.Resolve<MyClass>();
+	Assert.AreEqual(id1, mock.Id1);
+	Assert.AreEqual(id2, mock.Id2);
+	Assert.IsNotNull(mock.FirstObj);
+	Assert.IsNotNull(mock.SecondObj);
+}
+
+[TestMethod]
+public void Constructor_Named_Parameters_OverridingTest()
+{
+	_ioc.RegisterType<IFirstObject, FirstObjectImpl>();
+	_ioc.RegisterType<IFirstObject, FirstObjectImpl3>("FirstObjectImpl3");
+	_mocknity.RegisterDynamicMock<ISecondObject>();
+	var id = Guid.NewGuid();
+	_mocknity.RegisterPartialMock<MyClass>(
+		new ResolvedParameter<IFirstObject>("FirstObjectImpl3"), new InjectionParameter<Guid>(id));
+
+	var mock = _ioc.Resolve<MyClass>();
+	Assert.AreEqual(id, mock.Id1);
+	Assert.IsInstanceOfType(mock.FirstObj, typeof(FirstObjectImpl3));
+	Assert.IsNotNull(mock.SecondObj);
+}
+
+
 ***NOTES:***
 
 ***Unity specific, is that after 
