@@ -99,7 +99,7 @@ _mocknity.SetDefaultStrategy<DynamicRhinoMocksBuilderStrategy>()
 
 **7) Dependency properties for partial mocks**
 
-During resolve, partial mock dependency properties will be configure from unity container.
+During resolve, partial mock dependency properties will be configured from unity container.
 See the example:
 ```c#
 public class ObjectWithPropDependency
@@ -141,18 +141,18 @@ See example:
 ```c#
 public class  MyClass 
 {
-public IFirstObject FirstObj;
-public Guid Id1;
-public Guid Id2;
-public ISecondObject SecondObj;
+	public IFirstObject FirstObj;
+	public Guid Id1;
+	public Guid Id2;
+	public ISecondObject SecondObj;
 
-public MyClass(IFirstObject firstObj, Guid id1, ISecondObject secondObj, Guid id2)
-{
-	FirstObj = firstObj;
-	Id1 = id1;
-	SecondObj = secondObj;
-	Id2 = id2;
-}
+	public MyClass(IFirstObject firstObj, Guid id1, ISecondObject secondObj, Guid id2)
+	{
+		FirstObj = firstObj;
+		Id1 = id1;
+		SecondObj = secondObj;
+		Id2 = id2;
+	}
 }
 
 
@@ -165,8 +165,8 @@ public void Constructor_Parameters_OverridingTest()
 	_mocknity.RegisterPartialMock<MyClass>(new InjectionParameter<Guid>(id));
 
 	var mock = _ioc.Resolve<MyClass>();
-	Assert.AreEqual(id, mock.Id1);
-	Assert.AreEqual(id, mock.Id2);
+	Assert.AreEqual(*id*, mock.Id1);
+	Assert.AreEqual(*id*, mock.Id2);
 	Assert.IsNotNull(mock.FirstObj);
 	Assert.IsNotNull(mock.SecondObj);
 }
