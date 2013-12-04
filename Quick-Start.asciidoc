@@ -96,6 +96,41 @@ _mocknity.SetDefaultStrategy<StrictRhinoMocksBuilderStrategy>()
 _mocknity.SetDefaultStrategy<DynamicRhinoMocksBuilderStrategy>()
 ```
 
+**7) Dependency properties for partial mocks**
+During resolve, partial mock dependency properties will be configure from unity container.
+See the example:
+```c#
+public class ObjectWithPropDependency
+{
+	[Dependency]
+	public IFirstObject Obj { get; set; }
+
+	[Dependency("FirstObjectImpl3")]
+	public IFirstObject ObjNamed { get; set; }
+}
+
+
+[TestMethod]
+public void DependencyProperties_ShouldBeInitialized_ByMockResolve()
+{
+	_ioc.RegisterType<IFirstObject, FirstObjectImpl>();
+	_ioc.RegisterType<IFirstObject, FirstObjectImpl3>("FirstObjectImpl3");
+	_mocknity.RegisterPartialMock<ObjectWithPropDependency>();
+	var mock = _ioc.Resolve<ObjectWithPropDependency>();
+	Assert.IsNotNull(mock.Obj);
+}
+
+[TestMethod]
+public void NamedDependencyProperties_ShouldBeInitialized_ByMockResolve()
+{
+	_ioc.RegisterType<IFirstObject, FirstObjectImpl>();
+	_ioc.RegisterType<IFirstObject, FirstObjectImpl3>("FirstObjectImpl3");         
+	_mocknity.RegisterPartialMock<ObjectWithPropDependency>();
+
+	var mock = _ioc.Resolve<ObjectWithPropDependency>();
+	Assert.IsInstanceOfType(mock.ObjNamed, typeof(FirstObjectImpl3));
+}
+```
 ***NOTES:***
 
 ***Unity specific, is that after 
