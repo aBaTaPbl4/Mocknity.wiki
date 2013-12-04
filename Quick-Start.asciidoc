@@ -165,8 +165,8 @@ public void Constructor_Parameters_OverridingTest()
 	_mocknity.RegisterPartialMock<MyClass>(new InjectionParameter<Guid>(id));
 
 	var mock = _ioc.Resolve<MyClass>();
-	Assert.AreEqual(*id*, mock.Id1);
-	Assert.AreEqual(*id*, mock.Id2);
+	Assert.AreEqual(**id**, mock.Id1);
+	Assert.AreEqual(**id**, mock.Id2);
 	Assert.IsNotNull(mock.FirstObj);
 	Assert.IsNotNull(mock.SecondObj);
 }
