@@ -207,8 +207,7 @@ public void Constructor_Named_Parameters_OverridingTest()
 
 ***NOTES:***
 
-***Unity specific, is that after 
-"ioc.Resolve<...>()" called, extensions don't receive new registration infos. So be careful. Look at this test:***
+***1) After "ioc.Resolve<...>()" called, extensions don't receive new registration infos. So be careful. Look at this test:***
 ```c#
 [TestMethod, ExpectedException(typeof(InvalidOperationException))]
 public void AfterType_WasResolved_FROMUnity_MocksRegistration_DoesNotWork()
@@ -220,3 +219,15 @@ public void AfterType_WasResolved_FROMUnity_MocksRegistration_DoesNotWork()
 	obj.Stub(x => x.IntroduceYourself()).Return("t");//exception occured
 }
 ```
+
+***2) To make unity.ResolveAll<..>() method work***, i had to modify Unity sources.
+New method was added to IUnityContainer:
+```c#
+        /// <summary>
+        /// Required to call this method from extension, ResolveAll method to work
+        /// </summary>
+        /// <param name="t"></param>
+        /// <param name="name"></param>
+        void RegisterKnownByExtensionNamedType(Type t, string name);
+```
+So, in the Mocknity solution, was added modified Unity project.
