@@ -243,7 +243,7 @@ When you two unity containers parent and child, with different mocknity extensio
 
 TypeToFind =Find=> ***1.ChildContainer*** =NotFound=> ***2.ChildMocknity*** =NotFound=> ***3.RootContainer*** =NotFound=> ***4.RootMocknity*** =NotFound=> Resolve Error
 
-To implement this feature, IUnityContainer.PrivateRegistrations property was added.
+To implement this feature, IUnityContainer.PrivateRegistrations property was added. See tests:
 ```c#
 #region Resolve Order Tests
 
