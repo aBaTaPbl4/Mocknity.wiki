@@ -247,7 +247,7 @@ public void Resolve_Mock_Array_Test()
 
 ***3) Resolve order in the case of multiple containers***
 When you two unity containers parent and child, with different mocknity extension instances, resolve order will be: 
-TypeToFind =Find=> ***1.ChildIoc*** =NotFound=> ***2.ChildMocknity*** =NotFound=> ***3.RootIoc*** =NotFound=> ***4.RootMocknity*** =NotFound=> Resolve Error
+TypeToFind =Find=> ***1.ChildContainer*** =NotFound=> ***2.ChildMocknity*** =NotFound=> ***3.RootContainer*** =NotFound=> ***4.RootMocknity*** =NotFound=> Resolve Error
 
 ```c#
 #region Resolve Order Tests
