@@ -207,15 +207,15 @@ public void Constructor_Named_Parameters_OverridingTest()
 
 ***NOTES:***
 
-***1) After "ioc.Resolve<...>()" called, extensions don't receive new registration infos. So be careful. Look at this test:***
+***1) After "ioc.Resolve<...>()" method is called, mock registration now is worked! But i had'to add method "ClearCache" to IUnityContainer. Look at this test:***
 ```c#
-[TestMethod, ExpectedException(typeof(InvalidOperationException))]
-public void AfterType_WasResolved_FROMUnity_MocksRegistration_DoesNotWork()
+[TestMethod, Description("Added to unity method ClearCache")]
+public void AfterType_WasResolved_FROMUnity_MocksRegistration_Works()
 {
 	_ioc.RegisterType<EmptyType>();
 	var objImpl = _ioc.Resolve<EmptyType>();
 	_mocknity.RegisterPartialMock<FirstObjectImpl>();
-        var obj = _ioc.Resolve<FirstObjectImpl>(); //ioc returns real type!!!
+	var obj = _ioc.Resolve<FirstObjectImpl>(); //ioc returns real type!!!
 	obj.Stub(x => x.IntroduceYourself()).Return("t");//exception occured
 }
 ```
@@ -243,4 +243,90 @@ public void Resolve_Mock_Array_Test()
 	IEnumerable<ObjectWithPropDependency> mocks = _ioc.ResolveAll<ObjectWithPropDependency>();
 	Assert.AreEqual(3, mocks.Count());
 }
+```
+
+***3) Resolve order in the case of multiple containers***
+When you two unity containers parent and child, with different mocknity extension instances, resolve order will be: 
+TypeToFind =Find=> ***1.ChildIoc*** =NotFound=> ***2.ChildMocknity*** =NotFound=> ***3.RootIoc*** =NotFound=> ***4.RootMocknity*** =NotFound=> Resolve Error
+
+```c#
+#region Resolve Order Tests
+
+/// <summary>
+/// Correct resolve order:
+/// TypeToFind ==> childIoc =NotFound=> childMocknity =NotFound=> rootIoc =NotFound=> rootMocknity =NotFound=> Resolve Error
+/// </summary>
+[TestMethod]
+public void First_ShouldResolveType_From_ChildIoc()
+{
+	IUnityContainer rootContainer = _ioc;
+	MocknityContainerExtension rootMocknity = _mocknity;
+	MocknityContainerExtension childMocknity = CreateMocknityLocatedInNewChildContainer();
+	IUnityContainer childContainer = childMocknity.Container;
+
+	childContainer.RegisterType<IFirstObject, FirstObjectImpl>(); //only checked container contains real object
+	childMocknity.RegisterDynamicMock<IFirstObject>();
+	rootMocknity.RegisterDynamicMock<IFirstObject>();
+	var mock = rootContainer.Resolve<IFirstObject>();
+	rootContainer.RegisterInstance(mock);
+
+	var obj = childContainer.Resolve<IFirstObject>();
+	CheckObjectIsReal(obj);
+}
+
+[TestMethod]
+public void Second_ShouldResolveType_From_ChildMocknity()
+{
+	IUnityContainer rootContainer = _ioc;
+	MocknityContainerExtension rootMocknity = _mocknity;
+	MocknityContainerExtension childMocknity = CreateMocknityLocatedInNewChildContainer();
+	IUnityContainer childContainer = childMocknity.Container;
+
+	childMocknity.RegisterPartialMock<IFirstObject, FirstObjectImpl>(); //only that one contains partial mock
+	rootMocknity.RegisterDynamicMock<IFirstObject>();
+	rootContainer.RegisterInstance<IFirstObject>(new FirstObjectImpl());
+
+	var obj = childContainer.Resolve<IFirstObject>();
+	CheckObjectIsPartialMock(obj);
+}
+
+[TestMethod]
+public void Third_ShouldResolveType_From_RootContainer()
+{
+	IUnityContainer rootContainer = _ioc;
+	MocknityContainerExtension rootMocknity = _mocknity;
+	MocknityContainerExtension childMocknity = CreateMocknityLocatedInNewChildContainer();
+	IUnityContainer childContainer = childMocknity.Container;
+
+	rootMocknity.RegisterDynamicMock<IFirstObject>();
+	rootContainer.RegisterType<IFirstObject, FirstObjectImpl>();
+
+	var obj = childContainer.Resolve<IFirstObject>();
+	CheckObjectIsReal(obj);
+}
+
+[TestMethod]
+public void Fourth_ShouldResolveType_From_RootMocknity()
+{
+	IUnityContainer rootContainer = _ioc;
+	MocknityContainerExtension rootMocknity = _mocknity;
+	MocknityContainerExtension childMocknity = CreateMocknityLocatedInNewChildContainer();
+	IUnityContainer childContainer = childMocknity.Container;
+
+	rootMocknity.RegisterPartialMock<IFirstObject, FirstObjectImpl>();
+	var obj = childContainer.Resolve<IFirstObject>();
+	CheckObjectIsPartialMock(obj);
+}
+
+
+#endregion
+```
+
+Unity Modifications:
+Added property to IUnityContainer:
+```c#
+/// <summary>
+/// Get Container Registrations, except Parent Container Registrations
+/// </summary>
+IEnumerable<ContainerRegistration> PrivateRegistrations { get; }
 ```
