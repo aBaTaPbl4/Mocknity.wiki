@@ -221,15 +221,7 @@ public void AfterType_WasResolved_FROMUnity_MocksRegistration_Works()
 ```
 
 ***2) To make unity.ResolveAll<..>() method work***, i had to modify Unity sources.
-New method was added to IUnityContainer:
-```c#
-        /// <summary>
-        /// Required to call this method from extension, ResolveAll method to work
-        /// </summary>
-        /// <param name="t"></param>
-        /// <param name="name"></param>
-        void RegisterKnownByExtensionNamedType(Type t, string name);
-```
+New method was added to IUnityContainer "RegisterKnownByExtensionNamedType.
 So, in the Mocknity solution, was added modified Unity project. See test:
 ```c#
 [TestMethod]
@@ -248,7 +240,7 @@ public void Resolve_Mock_Array_Test()
 ***3) Resolve order in the case of multiple containers***
 When you two unity containers parent and child, with different mocknity extension instances, resolve order will be: 
 TypeToFind =Find=> ***1.ChildContainer*** =NotFound=> ***2.ChildMocknity*** =NotFound=> ***3.RootContainer*** =NotFound=> ***4.RootMocknity*** =NotFound=> Resolve Error
-
+To implement this feature, IUnityContainer.PrivateRegistrations property was added.
 ```c#
 #region Resolve Order Tests
 
@@ -322,11 +314,22 @@ public void Fourth_ShouldResolveType_From_RootMocknity()
 #endregion
 ```
 
-Unity Modifications:
-Added property to IUnityContainer:
+***IUnityContainer Modifications:***
 ```c#
-/// <summary>
-/// Get Container Registrations, except Parent Container Registrations
-/// </summary>
-IEnumerable<ContainerRegistration> PrivateRegistrations { get; }
+        /// <summary>
+        /// Get Container Registrations, except Parent Container Registrations
+        /// </summary>
+        IEnumerable<ContainerRegistration> PrivateRegistrations { get; }
+
+        /// <summary>
+        /// Required to call this method from extension, ResolveAll method to work
+        /// </summary>
+        /// <param name="t"></param>
+        /// <param name="name"></param>
+        void RegisterKnownByExtensionNamedType(Type t, string name);
+
+        /// <summary>
+        /// Method needed for extensions to make unity rebuild strategies chain in next resolve method called.
+        /// </summary>
+        void ClearCache();
 ```
