@@ -65,7 +65,22 @@ public void RegisterDynamicMockType_ImplVSImpl__Test()
 	Assert.AreNotEqual(obj1, obj2);
 }
 ```
-**5) Register named instances or types like in unity**
+
+**5) Mock stubbing during registration**
+
+It is possible do pass stub action during mock type registration(supported all mock types). If you want something like this for mock instances, just resolve mock from container and stub it. 
+Usage:
+```c#
+[TestMethod]
+public void RegisterDynamicMockType_WithDefinedStubBehaviour_Should_Work()
+{
+	_mocknity.RegisterDynamicMockType<FirstObjectImpl>(x => x.Stub(y => y.IntroduceYourself()).Return("t"));
+	var obj = _ioc.Resolve<FirstObjectImpl>();
+	Assert.AreEqual("t", obj.IntroduceYourself());
+}
+```
+
+**6) Register named instances or types like in unity**
 ```c#
 _mocknity.RegisterPartialMock<IObjectWithDependencies, ObjectWithDependencies>("objectNumber1");
 _mocknity.RegisterPartialMock<IObjectWithDependencies, ObjectWithDependencies>("objectNumber2");
@@ -82,7 +97,7 @@ public void RegisterStrictNamedMock_NamedAndDefaultInstances__AreDifferent()
 	Assert.AreNotEqual(obj1, obj2);
 }
 ```
-**6) MockUnregisteredInterfaces option**
+**7) MockUnregisteredInterfaces option**
 
 If this option is setted to true, mocknity will create the mock by default even if Interface was not registered neither in mocknity and unity.
 By default dynamic mock will be created, but you can change that behaviour by calling
@@ -98,7 +113,7 @@ _mocknity.SetDefaultStrategy<StrictRhinoMocksBuilderStrategy>()
 _mocknity.SetDefaultStrategy<DynamicRhinoMocksBuilderStrategy>()
 ```
 
-**7) Dependency properties for partial mocks**
+**8) Dependency properties for partial mocks**
 
 During resolve, partial mock dependency properties will be configured from unity container.
 See the example:
@@ -134,7 +149,7 @@ public void NamedDependencyProperties_ShouldBeInitialized_ByMockResolve()
 	Assert.IsInstanceOfType(mock.ObjNamed, typeof(FirstObjectImpl3));
 }
 ```
-**8) It is possible to override constructor parameters, during partial mock resolving**
+**9) It is possible to override constructor parameters, during partial mock resolving**
 
 Also, there is no need to determine all parameters, even if there is some paramaters of similar type.
 Most important thing during paramters overriding is the order.
