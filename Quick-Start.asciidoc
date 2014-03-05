@@ -149,7 +149,7 @@ public void NamedDependencyProperties_ShouldBeInitialized_ByMockResolve()
 	Assert.IsInstanceOfType(mock.ObjNamed, typeof(FirstObjectImpl3));
 }
 ```
-**9) It is possible to override constructor parameters, during partial mock resolving**
+**9) It is possible to override constructor parameters, during partial mock registration**
 
 Also, there is no need to determine all parameters, even if there is some paramaters of similar type.
 Most important thing during paramters overriding is the order.
@@ -217,6 +217,54 @@ public void Constructor_Named_Parameters_OverridingTest()
 	Assert.AreEqual(id, mock.Id1);
 	Assert.IsInstanceOfType(mock.FirstObj, typeof(FirstObjectImpl3));
 	Assert.IsNotNull(mock.SecondObj);
+}
+```
+
+**10) It is possible to override constructor parameters, during partial mock resolving**
+```c#
+[TestMethod]
+public void WhenOverridenDependencySuplied_MocknityShouldConfigureTheMockByIt()
+{
+	
+	_mocknity.RegisterPartialMockType<ObjectWithDependencies>();
+	_mocknity.RegisterDynamicMock<ISecondObject>();
+	_ioc.RegisterType<IFirstObject, FirstObjectImpl>();
+
+	var obj = _ioc.Resolve<ObjectWithDependencies>(new DependencyOverride<IFirstObject>(_mocks.DynamicMock<IFirstObject>()));
+	CheckObjectIsMock(obj.firstObject);
+	CheckObjectIsMock(obj.secondObject);
+}
+
+[TestMethod]
+public void WhenOverridenParametersSuplied_MocknityShouldConfigureTheMockByIt_ViaResolvedParameterUsing()
+{
+	_ioc.RegisterType<ObjectWithDependencies>(
+		new InjectionConstructor(new ResolvedParameter<IFirstObject>(),
+		new ResolvedParameter<ISecondObject>()));
+
+	WhenOverridenParametersSuplied_MocknityShouldConfigureTheMockByIt();
+}
+
+[TestMethod]
+public void WhenOverridenParametersSuplied_MocknityShouldConfigureTheMockByIt_ViaInjectionParameterUsing()
+{
+	_ioc.RegisterType<ObjectWithDependencies>(
+		new InjectionConstructor(new InjectionParameter<IFirstObject>(null),
+		new InjectionParameter<ISecondObject>(null)));
+
+	WhenOverridenParametersSuplied_MocknityShouldConfigureTheMockByIt();
+}
+
+private void WhenOverridenParametersSuplied_MocknityShouldConfigureTheMockByIt()
+{
+	_ioc.RegisterType<ISecondObject, SecondObjectImpl>();
+	_ioc.RegisterType<IFirstObject, FirstObjectImpl>();
+
+	var obj = _ioc.Resolve<ObjectWithDependencies>(
+		new ParameterOverride("firstObject", _mocks.DynamicMock<IFirstObject>()),
+		new ParameterOverride("secondObject", _mocks.DynamicMock<ISecondObject>()));
+	CheckObjectIsMock(obj.firstObject);
+	CheckObjectIsMock(obj.secondObject);
 }
 ```
 
