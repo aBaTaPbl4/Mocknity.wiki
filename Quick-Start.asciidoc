@@ -401,4 +401,4 @@ public void Fourth_ShouldResolveType_From_RootMocknity()
 ```
 
 PS:
-***To build the mocknity you have to delete missed snk files***
+***To build the mocknity you have to delete missed snk files in Solution Explorer***
